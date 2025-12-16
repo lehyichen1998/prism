@@ -1,0 +1,26 @@
+name: Blueberry Prism Price Alert Workflow
+run-name: Blueberry Prism Price Alert Workflow
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Blueberry.Prism.PriceAlert/*'
+      - 'Blueberry.Prism.PriceAlert.Terraform/*'
+      - '.github/workflows/BlueberryPrismPriceAlertWorkflow.yaml'
+      - '.github/workflows/BlueberryPrismPriceAlertDeploy.yaml'
+    branches:
+      - main
+
+jobs:
+  StagingDeploy:
+    uses: ./.github/workflows/BlueberryPrismPriceAlertDeploy.yaml
+    secrets: inherit
+    with:
+      environment: staging
+  ProdDeploy:
+    uses: ./.github/workflows/BlueberryPrismPriceAlertDeploy.yaml
+    needs: StagingDeploy
+    secrets: inherit
+    with:
+      environment: production

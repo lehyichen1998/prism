@@ -1,0 +1,46 @@
+name: "Blueberry Prism API Pipeline"
+run-name: "Blueberry Prism API Pipeline ${{ inputs.environment }}"
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: string
+        required: true
+        description: "The environment to deploy to."
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  RunMigration:
+    runs-on: ${{  inputs.environment == 'production' && 'prod-runner' || inputs.environment == 'staging' && 'staging-runner' }}
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v3
+      - name: Add EF Tool to PATH
+        run: echo "PATH=$PATH:$HOME/.dotnet/tools" >> $GITHUB_ENV
+      - name: Update database
+        working-directory: Blueberry.Prism.Data
+        run: |
+          dotnet nuget locals all --clear
+          dotnet clean
+          dotnet restore
+          dotnet ef database update --context PrismDbContext
+  DeployAPI:
+    needs: RunMigration
+    uses: "Blueberry-Markets/Blueberry-Infra/.github/workflows/EcsStandardWindowsDeploy.yaml@main"
+    permissions:
+      contents: read
+      id-token: write
+    secrets: inherit
+    with:
+      environment: ${{ inputs.environment }}
+      working-directory: Blueberry.Prism.Api
+      ecs-project-name: prism-api

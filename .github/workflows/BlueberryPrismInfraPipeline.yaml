@@ -1,0 +1,32 @@
+name: "Blueberry Prism Infra Pipeline"
+run-name: "Blueberry Prism Infra Pipeline ${{ inputs.environment }}"
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: string
+        required: true
+        description: "The environment to deploy to."
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  Deploy:
+    uses: "Blueberry-Markets/Blueberry-Infra/.github/workflows/ProvisionAwsResources.yaml@main"
+    permissions:
+      contents: read
+      id-token: write
+    secrets: inherit
+    with:
+      environment: ${{ inputs.environment }}
+      working-directory: Blueberry.Prism.Terraform
+      bucket-name: ${{ inputs.environment == 'production' && 'blueberry-terraform-prod' || inputs.environment == 'staging' && 'blueberry-terraform-staging' }}
+      use-github-token: true

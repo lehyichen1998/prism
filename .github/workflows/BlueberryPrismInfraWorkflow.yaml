@@ -1,0 +1,22 @@
+name: Blueberry Prism Infra Workflow
+
+on:
+  push:
+    paths:
+      - "Blueberry.Prism.Terraform/**"
+      - ".github/workflows/BlueberryPrismInfra*.yaml"
+    branches:
+      - main
+
+jobs:
+  Pipeline:
+    name: "Blueberry Prism Infra Pipeline"
+    uses: ./.github/workflows/BlueberryPrismInfraPipeline.yaml
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        environment: [staging, production]
+    secrets: inherit
+    with:
+      environment: ${{ matrix.environment }}

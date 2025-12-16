@@ -1,0 +1,130 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35027.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Blueberry.Prism.Terraform", "Blueberry.Prism.Terraform\Blueberry.Prism.Terraform.shproj", "{E8802B4C-1B66-4EBE-A647-221409E0173D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Blueberry.Prism.Api", "Blueberry.Prism.Api\Blueberry.Prism.Api.csproj", "{879642C4-83CD-4F62-B3E0-BBADB5B25985}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{BB959511-A036-4681-82AD-73881E6EAF32}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{B55B531E-A7DF-476C-A58C-EF71CB09B1AE}"
+	ProjectSection(SolutionItems) = preProject
+		.github\workflows\BlueberryPrismApiPipeline.yaml = .github\workflows\BlueberryPrismApiPipeline.yaml
+		.github\workflows\BlueberryPrismApiWorkflow.yaml = .github\workflows\BlueberryPrismApiWorkflow.yaml
+		.github\workflows\BlueberryPrismInfraPipeline.yaml = .github\workflows\BlueberryPrismInfraPipeline.yaml
+		.github\workflows\BlueberryPrismInfraWorkflow.yaml = .github\workflows\BlueberryPrismInfraWorkflow.yaml
+		.github\workflows\BlueberryPrismTestsWorkflow.yaml = .github\workflows\BlueberryPrismTestsWorkflow.yaml
+		.github\workflows\BlueberryPrismUIPipeline.yaml = .github\workflows\BlueberryPrismUIPipeline.yaml
+		.github\workflows\BlueberryPrismUIWorkflow.yaml = .github\workflows\BlueberryPrismUIWorkflow.yaml
+	EndProjectSection
+EndProject
+Project("{9092AA53-FB77-4645-B42D-1CCCA6BD08BD}") = "Blueberry.Prism.UI", "Blueberry.Prism.UI\Blueberry.Prism.UI.njsproj", "{AA07383F-3C6E-4C34-AA97-4EFB5984161E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blueberry.Prism.Data", "Blueberry.Prism.Data\Blueberry.Prism.Data.csproj", "{5CF94FA3-4645-48FB-A028-EFBF25301FB0}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Blueberry.Prism.ServiceUnits", "Blueberry.Prism.ServiceUnits\Blueberry.Prism.ServiceUnits.shproj", "{E977E516-1EAA-453A-A7E8-EA523DC305A8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blueberry.Prism.Tests", "Blueberry.Prism.Tests\Blueberry.Prism.Tests.csproj", "{3E7D5D23-69CA-4478-989D-92BBF1460A7B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blueberry.Prism.Shared", "Blueberry.Prism.Shared\Blueberry.Prism.Shared.csproj", "{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Blueberry.Prism.PriceAlert.Terraform", "Blueberry.Prism.PriceAlert.Terraform\Blueberry.Prism.PriceAlert.Terraform.shproj", "{05A5FDC7-9874-40EF-9799-9A2805B4717D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blueberry.Prism.PriceAlert", "Blueberry.Prism.PriceAlert\Blueberry.Prism.PriceAlert.csproj", "{A7A4CEC6-4348-1453-E458-4299E6F129A4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Debug|x64.Build.0 = Debug|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Debug|x86.Build.0 = Debug|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Release|Any CPU.Build.0 = Release|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Release|x64.ActiveCfg = Release|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Release|x64.Build.0 = Release|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Release|x86.ActiveCfg = Release|Any CPU
+		{879642C4-83CD-4F62-B3E0-BBADB5B25985}.Release|x86.Build.0 = Release|Any CPU
+		{AA07383F-3C6E-4C34-AA97-4EFB5984161E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA07383F-3C6E-4C34-AA97-4EFB5984161E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA07383F-3C6E-4C34-AA97-4EFB5984161E}.Debug|x64.ActiveCfg = Debug|x64
+		{AA07383F-3C6E-4C34-AA97-4EFB5984161E}.Debug|x86.ActiveCfg = Debug|x86
+		{AA07383F-3C6E-4C34-AA97-4EFB5984161E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA07383F-3C6E-4C34-AA97-4EFB5984161E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA07383F-3C6E-4C34-AA97-4EFB5984161E}.Release|x64.ActiveCfg = Release|x64
+		{AA07383F-3C6E-4C34-AA97-4EFB5984161E}.Release|x86.ActiveCfg = Release|x86
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Debug|x64.Build.0 = Debug|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Debug|x86.Build.0 = Debug|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Release|x64.ActiveCfg = Release|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Release|x64.Build.0 = Release|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Release|x86.ActiveCfg = Release|Any CPU
+		{5CF94FA3-4645-48FB-A028-EFBF25301FB0}.Release|x86.Build.0 = Release|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Debug|x64.Build.0 = Debug|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Debug|x86.Build.0 = Debug|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Release|x64.ActiveCfg = Release|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Release|x64.Build.0 = Release|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Release|x86.ActiveCfg = Release|Any CPU
+		{3E7D5D23-69CA-4478-989D-92BBF1460A7B}.Release|x86.Build.0 = Release|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Debug|x64.Build.0 = Debug|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Debug|x86.Build.0 = Debug|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Release|x64.ActiveCfg = Release|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Release|x64.Build.0 = Release|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Release|x86.ActiveCfg = Release|Any CPU
+		{3B6E3732-D6E6-C54C-1B0D-DDD05C9AF503}.Release|x86.Build.0 = Release|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Debug|x64.Build.0 = Debug|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Debug|x86.Build.0 = Debug|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Release|x64.ActiveCfg = Release|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Release|x64.Build.0 = Release|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Release|x86.ActiveCfg = Release|Any CPU
+		{A7A4CEC6-4348-1453-E458-4299E6F129A4}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B55B531E-A7DF-476C-A58C-EF71CB09B1AE} = {BB959511-A036-4681-82AD-73881E6EAF32}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D5F4B94B-D065-4C40-836F-2EF2D39760ED}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		Blueberry.Prism.ServiceUnits\Blueberry.Prism.ServiceUnits.projitems*{e977e516-1eaa-453a-a7e8-ea523dc305a8}*SharedItemsImports = 13
+		Blueberry.Prism.Terraform\Blueberry.Prism.Terraform.projitems*{e8802b4c-1b66-4ebe-a647-221409e0173d}*SharedItemsImports = 13
+		Blueberry.Prism.PriceAlert.Terraform\Blueberry.Prism.PriceAlert.Terraform.projitems*{05a5fdc7-9874-40ef-9799-9a2805b4717d}*SharedItemsImports = 13
+	EndGlobalSection
+EndGlobal

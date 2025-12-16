@@ -1,0 +1,107 @@
+name: 'Blueberry Prism Price Alert Deploy'
+run-name: 'Blueberry Prism Price Alert Deploy ${{ inputs.environment }}'
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+  workflow_dispatch:
+        inputs:
+            environment:
+                type: string
+                required: true
+                description: 'The environment to deploy to.'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  StoreGitInfo:
+    name: 'Store Git Information'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v3
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: ${{ secrets.ROLE_TO_ASSUME }}
+          role-session-name: ${{ secrets.ROLE_SESSION_NAME }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      - name: Store Git Information in SSM
+        run: |
+          # Calculate values
+          REPO_URL=$(git config --get remote.origin.url)
+          COMMIT_SHA=$(git rev-parse HEAD)
+          VERSION=$(git rev-parse --short ${{ github.sha }})
+          
+          # Store in SSM Parameter Store
+          aws ssm put-parameter \
+            --name "/blueberry-prism-price-alert/dd-git-repository-url" \
+            --value "$REPO_URL" \
+            --type String \
+            --overwrite
+
+          aws ssm put-parameter \
+            --name "/blueberry-prism-price-alert/dd-git-commit-sha" \
+            --value "$COMMIT_SHA" \
+            --type String \
+            --overwrite
+
+          aws ssm put-parameter \
+            --name "/blueberry-prism-price-alert/dd-version" \
+            --value "$VERSION" \
+            --type String \
+            --overwrite
+
+  DeployInfrastructure:
+    needs: StoreGitInfo
+    name: 'Deploy Infrastructure'    
+    uses: Blueberry-Markets/Blueberry-Infra/.github/workflows/ProvisionAwsResources.yaml@main
+    secrets: inherit
+    with:
+      environment: ${{ inputs.environment }}
+      bucket-name: ${{ inputs.environment == 'production' && 'prism-price-alert-tf-prod' || inputs.environment == 'staging' && 'prism-price-alert-tf-staging' }}
+      working-directory: Blueberry.Prism.PriceAlert.Terraform
+      use-github-token: true
+
+  DeployWorker:
+    needs: DeployInfrastructure
+    name: 'Deploy Worker'
+    uses: Blueberry-Markets/Blueberry-Infra/.github/workflows/EcsStandardDeploy.yaml@main
+    secrets: inherit
+    with:
+      environment: ${{ inputs.environment }}       
+      working-directory: Blueberry.Prism.PriceAlert
+      ecs-project-name: prism-price-alert-worker
+ 
+  RunAssociations:
+    needs: DeployInfrastructure
+    name: 'Run SSM Associations'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v3
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: ${{ secrets.ROLE_TO_ASSUME }}
+          role-session-name: ${{ secrets.ROLE_SESSION_NAME }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      - name: Start Associations
+        run: |
+          ASSOCIATION_IDS=$(aws ssm list-associations --query 'Associations[?AssociationName==`Install_AWS_CLI` || AssociationName==`Install_CodeDeploy_Agent` || AssociationName==`Install_Datadog_Agent`].AssociationId' --output text)
+          if [ -z "$ASSOCIATION_IDS" ]; then
+            echo "No matching associations found. Skipping start-associations-once."
+          else
+            aws ssm start-associations-once --association-ids $ASSOCIATION_IDS
+          fi

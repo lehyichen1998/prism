@@ -1,0 +1,23 @@
+name: Blueberry Prism API Workflow
+
+on:
+  push:
+    paths:
+      - "Blueberry.Prism.Api/**"
+      - "Blueberry.Prism.Data/**"
+      - ".github/workflows/BlueberryPrismApi*.yaml"
+    branches:
+      - main
+
+jobs:
+  Pipeline:
+    name: "Blueberry Prism API Pipeline"
+    uses: ./.github/workflows/BlueberryPrismApiPipeline.yaml
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        environment: [staging, production]
+    secrets: inherit
+    with:
+      environment: ${{ matrix.environment }}

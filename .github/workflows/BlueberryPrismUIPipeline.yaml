@@ -1,0 +1,31 @@
+name: "Blueberry Prism UI Pipeline"
+run-name: "Blueberry Prism UI Pipeline ${{ inputs.environment }}"
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: string
+        required: true
+        description: "The environment to deploy to."
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  Deploy:
+    uses: "Blueberry-Markets/Blueberry-Infra/.github/workflows/EcsStandardDeploy.yaml@main"
+    permissions:
+      contents: read
+      id-token: write
+    secrets: inherit
+    with:
+      environment: ${{ inputs.environment }}
+      working-directory: Blueberry.Prism.UI
+      ecs-project-name: prism-ui
